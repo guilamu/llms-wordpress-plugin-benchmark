@@ -1,0 +1,223 @@
+/**
+ * GF Live Search - Styles
+ *
+ * Feuille de style principale du plugin apportant une esthétique premium
+ * et moderne à l'interface d'administration de Gravity Forms.
+ */
+
+:root {
+	--gfls-primary: #2271b1;
+	--gfls-primary-hover: #135e96;
+	--gfls-border: #8c8f94;
+	--gfls-border-focus: #3582c4;
+	--gfls-bg-input: #ffffff;
+	--gfls-text-muted: #646970;
+
+	/* Badges color schemes */
+	--gfls-badge-neutral-bg: #f6f7f7;
+	--gfls-badge-neutral-text: #50575e;
+	--gfls-badge-neutral-border: #dcdcde;
+
+	--gfls-badge-success-bg: #f0fdf4;
+	--gfls-badge-success-text: #166534;
+	--gfls-badge-success-border: #bbf7d0;
+
+	--gfls-badge-error-bg: #fef2f2;
+	--gfls-badge-error-text: #991b1b;
+	--gfls-badge-error-border: #fecaca;
+}
+
+/* Conteneur principal inséré au-dessus de la table */
+.gf-live-search-wrapper {
+	background: #ffffff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	padding: 12px 16px;
+	margin: 15px 0;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+.gf-live-search-wrapper:hover {
+	border-color: var(--gfls-border);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Zone gauche de la recherche */
+.gf-live-search-left {
+	display: flex;
+	align-items: center;
+	flex-grow: 1;
+	max-width: 500px;
+}
+
+/* Conteneur de l'input de recherche */
+.gfls-search-box-container {
+	position: relative;
+	width: 100%;
+}
+
+/* Le champ de saisie */
+input.gfls-search-input[type="search"] {
+	width: 100%;
+	height: 38px;
+	padding: 0 36px;
+	font-size: 14px;
+	line-height: 2;
+	color: #2c3338;
+	background-color: var(--gfls-bg-input);
+	border: 1px solid var(--gfls-border);
+	border-radius: 6px;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+	outline: 0;
+	transition: all 0.2s ease-in-out;
+}
+
+/* Amélioration du Focus */
+input.gfls-search-input[type="search"]:focus {
+	border-color: var(--gfls-border-focus);
+	box-shadow: 0 0 0 1px var(--gfls-border-focus), 0 2px 4px rgba(34, 113, 177, 0.1);
+}
+
+/* Icône de recherche (Loupe) */
+.gfls-search-icon {
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--gfls-text-muted);
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	pointer-events: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Bouton d'effacement rapide (X) */
+.gfls-clear-btn {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--gfls-text-muted);
+	font-size: 16px;
+	width: 18px;
+	height: 18px;
+	cursor: pointer;
+	opacity: 0;
+	visibility: hidden;
+	background: none;
+	border: none;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: opacity 0.2s ease-in-out, color 0.2s, visibility 0.2s;
+}
+
+.gfls-clear-btn.is-visible {
+	opacity: 1;
+	visibility: visible;
+}
+
+.gfls-clear-btn:hover {
+	color: var(--gfls-badge-error-text);
+}
+
+/* Badge de compteur dynamique */
+.gfls-counter-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 12px;
+	border-radius: 50px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	border: 1px solid var(--gfls-badge-neutral-border);
+	background-color: var(--gfls-badge-neutral-bg);
+	color: var(--gfls-badge-neutral-text);
+	transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* Animation et variation des badges selon le statut */
+.gfls-counter-badge.status-found {
+	background-color: var(--gfls-badge-success-bg);
+	color: var(--gfls-badge-success-text);
+	border-color: var(--gfls-badge-success-border);
+}
+
+.gfls-counter-badge.status-empty {
+	background-color: var(--gfls-badge-error-bg);
+	color: var(--gfls-badge-error-text);
+	border-color: var(--gfls-badge-error-border);
+	animation: shake 0.3s ease-in-out;
+}
+
+/* Cache standard pour l'input natif de recherche dans les navigateurs */
+input.gfls-search-input[type="search"]::-webkit-search-decoration,
+input.gfls-search-input[type="search"]::-webkit-search-cancel-button,
+input.gfls-search-input[type="search"]::-webkit-search-results-button,
+input.gfls-search-input[type="search"]::-webkit-search-results-decoration {
+	display: none;
+}
+
+/* Masquage des lignes du tableau */
+.gf-live-search-hidden {
+	display: none !important;
+}
+
+/* Ligne dynamique d'absence de résultats */
+.gfls-no-results-row {
+	background-color: #fafafa !important;
+}
+
+.gfls-no-results-content {
+	padding: 30px 20px !important;
+	text-align: center;
+	color: var(--gfls-text-muted);
+}
+
+.gfls-no-results-content .dashicons {
+	font-size: 32px;
+	width: 32px;
+	height: 32px;
+	margin-bottom: 8px;
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	color: #a7aaad;
+}
+
+.gfls-no-results-text {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+/* Keyframes pour la micro-animation du badge vide */
+@keyframes shake {
+	0%, 100% { transform: translateX(0); }
+	25% { transform: translateX(-4px); }
+	75% { transform: translateX(4px); }
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+	.gf-live-search-wrapper {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.gf-live-search-left {
+		max-width: 100%;
+	}
+	.gfls-counter-badge {
+		align-self: flex-start;
+	}
+}
